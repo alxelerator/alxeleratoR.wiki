@@ -35,7 +35,7 @@ Will plot the total sum of otu counts per sample and sort them decreasing. Some 
 # Example
 ps.bac3.ssplot <- sample_sum_plot( ps.bac3, numberKeep = 70, color="copdcaco", logy=TRUE, namesColumn = "ID" )
 ```
-<img width="90%" alt="image" src="https://github.com/user-attachments/assets/39d95ed2-72fb-462b-a769-8c3f188001a3" />
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/39d95ed2-72fb-462b-a769-8c3f188001a3" />
 
 
 ## Simple bar plot
@@ -61,13 +61,13 @@ The same data tax_glommed on Class (color) but leaving segments of 'Group':
 ```r
 ps_plot_bar( tmp, taxrank="Class", top=7, xlab.rel=0.7, x="Seq_id", taxglom = FALSE, taxglom.next = "Group")
 ```
-<img width="90%" alt="image" src="https://github.com/user-attachments/assets/cbc329fa-c78f-4159-b230-7e643cc37dac" />
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/cbc329fa-c78f-4159-b230-7e643cc37dac" />
    
 The same data showing Accession level segments:
 ```r
 ps_plot_bar( tmp, taxrank="Class", top=7, xlab.rel=0.7, x="Seq_id", taxglom = FALSE, taxglom.next = "ID_accession")
 ```
-<img width="90%" alt="image" src="https://github.com/user-attachments/assets/9797c910-a78d-4e2e-ae5f-d6ebda311338" />
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/9797c910-a78d-4e2e-ae5f-d6ebda311338" />
 
 
 ## Prevalence plotting
