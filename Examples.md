@@ -24,7 +24,7 @@ The resolver is able to handle 'gaps':
 ## Sample_sum plot
 
 ```r
-# usage & defaults
+# function defaults
 sample_sum_plot( ps, percentKeep = 90, cutoff = FALSE, numberKeep = FALSE, logy = TRUE, color = "", size.points = 3,
                  stats = TRUE, subtitle = "", crosshair = TRUE, xlab.rel = 0.8, namesColumn = "" )
 ```
@@ -35,14 +35,43 @@ Will plot the total sum of otu counts per sample and sort them decreasing. Some 
 # Example
 ps.bac3.ssplot <- sample_sum_plot( ps.bac3, numberKeep = 70, color="copdcaco", logy=TRUE, namesColumn = "ID" )
 ```
-<img width="100%" alt="image" src="https://github.com/user-attachments/assets/39d95ed2-72fb-462b-a769-8c3f188001a3" />
+<img width="90%" alt="image" src="https://github.com/user-attachments/assets/39d95ed2-72fb-462b-a769-8c3f188001a3" />
 
 
 ## Simple bar plot
 
+```r
+# function defaults
+ps_plot_bar( ps, taxrank = "Phylum", top = 10, taxglom = TRUE, taxglom.next = "", sort.stack = TRUE,
+             x = "Sample", y = "Abundance", logy = FALSE, group = "", group_fun = "mean", facet_grid = NULL,
+             NArm = FALSE, xlab.rel = 0.5, legend = TRUE, legend.col = 1, legend.size = 8,
+             title = paste0("Barplot ",taxrank," - ", if (top > 0) {paste0("Top", top)} else {"all taxa"}),
+             title.center = TRUE, show.other = TRUE, other.label = "Other", other.color = "white" )
+```
+Showing a stacked bar plot featuring stack sorting (highest overall abundant taxa are stacked first), an alternating color scheme for easy category tracking, easy top-x and further tweaking possible. It returns a classic ggplot2 object so any post-tweaks are possible.
+
+```r
+# Demo bar plot of a relative abundant phyloseq object
+ps_plot_bar( ps.r, taxrank="Class", top=7, xlab.rel=0.7, x="Seq_id")
+```
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/12029834-7c5d-409b-b04b-3ba3ea7ac208" />
+  
+There are some handy tweaks while getting to know the data. For instance allow bars to be split on a lower taxonomic rank.  
+The same data tax_glommed on Class (color) but leaving segments of 'Group':   
+```r
+ps_plot_bar( tmp, taxrank="Class", top=7, xlab.rel=0.7, x="Seq_id", taxglom = FALSE, taxglom.next = "Group")
+```
+<img width="90%" alt="image" src="https://github.com/user-attachments/assets/cbc329fa-c78f-4159-b230-7e643cc37dac" />
+   
+The same data showing Accession level segments:
+```r
+ps_plot_bar( tmp, taxrank="Class", top=7, xlab.rel=0.7, x="Seq_id", taxglom = FALSE, taxglom.next = "ID_accession")
+```
+<img width="90%" alt="image" src="https://github.com/user-attachments/assets/9797c910-a78d-4e2e-ae5f-d6ebda311338" />
+
 
 ## Prevalence plotting
 
-
+ToDo
 
 
