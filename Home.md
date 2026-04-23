@@ -1,4 +1,4 @@
-# Welcome to the alxeleratoR Examples page!
+# Welcome to the alxeleratoR examples page!
 
 Just some practical examples that demo some functionality (Not a complete overview of all features).  
 *If you have a cool contribution, just let us know!*
