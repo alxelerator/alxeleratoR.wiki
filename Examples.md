@@ -1,0 +1,48 @@
+# Welcome to the alxeleratoR Examples page!
+
+Not a complete overview and demo of features, just some examples.  
+*If you have a cool contribution, just let us know!*
+
+## Filling the taxonomy gaps
+
+`taxa_resolve_NAs()`: NAs in the taxonomy will be filled with the next higher taxonomic rank known. If your taxonomy isn't using taxonomy prefixes like k__ f__ these will be added to track which taxonomic level was inserted. Meaning a family f__ can occur in the Genus rank but will be recognizable. Biggest advantage is that you have more resolution at lower taxonomic ranks splitting out the sometimes bulky NA category! These NAs occur due to the classifier using a CLA algorithm couldn't decide to for instance which Genus it belonged and assigned them to the earliest consensus for instance at Family level. That knowledge can be propagated down the ranks!  
+*On the fly we can add a GenusSpecies rank if Species level data (usually truncated WITHOUT the Genus name). In the GenusSpecies column we format it nicely not prefixing the ranks but include [rank] if different from Species level.*  
+```r
+# Fill NA taxonomic ranks with higher known (using phyloseq object ps.bac2)
+ps.bac3 <- taxa_resolve_NAs( bac2, verbose=FALSE, genusspecies=TRUE )
+```
+Before:  
+<img width="1404" height="151" alt="image" src="https://github.com/user-attachments/assets/aa602de7-a103-4244-847b-51786ccf6f48" />
+After:  
+<img width="1404" height="151" alt="image" src="https://github.com/user-attachments/assets/e77e7152-8dc2-4f9a-9b6b-42ab66ed2228" />
+  
+The resolver is able to handle 'gaps':   
+
+<img width="1404" height="151" alt="image" src="https://github.com/user-attachments/assets/876ce138-7f59-4794-bfca-d93dd0d0a757" />
+<img width="1404" height="151" alt="image" src="https://github.com/user-attachments/assets/631677ca-5068-4750-bf93-52555a7926a3" />
+
+## Sample_sum plot
+
+```r
+# usage & defaults
+sample_sum_plot( ps, percentKeep = 90, cutoff = FALSE, numberKeep = FALSE, logy = TRUE, color = "", size.points = 3, stats = TRUE, subtitle = "",
+                 crosshair = TRUE, xlab.rel = 0.8, namesColumn = "" )
+```
+Will plot the total sum of otu counts per sample and sort them decreasing. Some simple stats, naming, tweaking and coloring options are provided. It returns a classic ggplot2 object so you can tweak it later as much as you want.   
+*Tip: use `ggplotly( sample_sum_plot_object )` from the `plotly` library to make your ggplots interactive!!*
+
+```r
+# Example
+ps.bac3.ssplot <- sample_sum_plot( ps.bac3, numberKeep = 70, color="copdcaco", logy=TRUE, namesColumn = "ID" )
+```
+<img width="1440" height="889" alt="image" src="https://github.com/user-attachments/assets/39d95ed2-72fb-462b-a769-8c3f188001a3" />
+
+
+## Simple bar plot
+
+
+## Prevalence plotting
+
+
+
+
