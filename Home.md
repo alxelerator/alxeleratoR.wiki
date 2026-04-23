@@ -3,7 +3,7 @@
 Just some practical examples that demo some functionality (Not a complete overview of all features).  
 *If you have a cool contribution, just let us know!*
 
-## Filling the taxonomy gaps
+## Filling the taxonomy_table gaps
 
 `taxa_resolve_NAs()`: NAs in the taxonomy will be filled with the next higher taxonomic rank known. If your taxonomy isn't using taxonomy prefixes like k__ f__ these will be added to track which taxonomic level was inserted. Meaning a family f__ can occur in the Genus rank but will be recognizable. Biggest advantage is that you have more resolution at lower taxonomic ranks splitting out the sometimes bulky NA category! These NAs occur due to the classifier using a CLA algorithm couldn't decide to for instance which Genus it belonged and assigned them to the earliest consensus for instance at Family level. That knowledge can be propagated down the ranks!  
 *On the fly we can add a GenusSpecies rank if Species level data (usually truncated WITHOUT the Genus name). In the GenusSpecies column we format it nicely not prefixing the ranks but include [rank] if different from Species level.*  
