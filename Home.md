@@ -1,6 +1,6 @@
 # Welcome to the alxeleratoR Examples page!
 
-Not a complete overview and demo of features, just some examples.  
+Just some practical examples that demo some functionality (Not a complete overview of all features).  
 *If you have a cool contribution, just let us know!*
 
 ## Filling the taxonomy gaps
