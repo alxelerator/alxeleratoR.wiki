@@ -25,8 +25,8 @@ The resolver is able to handle 'gaps':
 
 ```r
 # usage & defaults
-sample_sum_plot( ps, percentKeep = 90, cutoff = FALSE, numberKeep = FALSE, logy = TRUE, color = "", size.points = 3, stats = TRUE, subtitle = "",
-                 crosshair = TRUE, xlab.rel = 0.8, namesColumn = "" )
+sample_sum_plot( ps, percentKeep = 90, cutoff = FALSE, numberKeep = FALSE, logy = TRUE, color = "", size.points = 3,
+                 stats = TRUE, subtitle = "", crosshair = TRUE, xlab.rel = 0.8, namesColumn = "" )
 ```
 Will plot the total sum of otu counts per sample and sort them decreasing. Some simple stats, naming, tweaking and coloring options are provided. It returns a classic ggplot2 object so you can tweak it later as much as you want.   
 *Tip: use `ggplotly( sample_sum_plot_object )` from the `plotly` library to make your ggplots interactive!!*
@@ -35,7 +35,7 @@ Will plot the total sum of otu counts per sample and sort them decreasing. Some 
 # Example
 ps.bac3.ssplot <- sample_sum_plot( ps.bac3, numberKeep = 70, color="copdcaco", logy=TRUE, namesColumn = "ID" )
 ```
-<img width="1440" height="889" alt="image" src="https://github.com/user-attachments/assets/39d95ed2-72fb-462b-a769-8c3f188001a3" />
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/39d95ed2-72fb-462b-a769-8c3f188001a3" />
 
 
 ## Simple bar plot
