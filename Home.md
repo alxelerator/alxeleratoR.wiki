@@ -72,6 +72,23 @@ ps_plot_bar( tmp, taxrank="Class", top=7, xlab.rel=0.7, x="Seq_id", taxglom = FA
 
 ## Prevalence plotting
 
-ToDo
+```r
+# function defaults
+prevalence_plot( ps, rank = "Phylum", xlog = TRUE, ylog = FALSE, yrelative = FALSE, strbck = "#f0f0f0",
+                 title = paste0("Taxa (", rank, ") prevalence over all samples (Nsamples=", nsamples(ps), ")") )
+```
+
+Plotting the prevalence of taxa occurring under a specified rank is sometimes usefull to get the overall picture of taxa distribution. I shows each taxon underneath a specified Rank as the total SUM of abundance (x-axis) and the total number of samples it was present in (y-axis). Segmented by specified Rank.  
+*There are some classic options for tweaking, or you can manipulate the returned ggplot2 object directly.*  
+  
+```r
+# example
+prevalence_plot( ps_arg2.fpkm, rank="Class" )
+```
+
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/d7ccdc60-17d1-43c6-ab32-d3eca3494423" />
+
+
+
 
 
