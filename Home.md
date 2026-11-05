@@ -48,7 +48,12 @@ ps_plot_bar( ps, taxrank = "Phylum", top = 10, taxglom = TRUE, taxglom.next = ""
              title = paste0("Barplot ",taxrank," - ", if (top > 0) {paste0("Top", top)} else {"all taxa"}),
              title.center = TRUE, show.other = TRUE, other.label = "Other", other.color = "white" )
 ```
-Showing a stacked bar plot featuring stack sorting (highest overall abundant taxa are stacked first), an alternating color scheme for easy category tracking, easy top-x and further tweaking possible. It returns a classic ggplot2 object so any post-tweaks are possible.
+Showing a stacked bar plot featuring stack sorting (highest overall abundant taxa are stacked first), an alternating color scheme for easy category tracking, easy top-x and further tweaking possible. It returns a classic ggplot2 object so any post-tweaks are possible.  
+Note the formatting of the taxa (automatic for bacteria and fungi) and the stack sorting order (High abundant -> low abundant).
+
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/407ccd86-3f53-463c-98f2-007f82a1e34f" />
+
+
 
 ```r
 # Demo bar plot of a relative abundant phyloseq object
